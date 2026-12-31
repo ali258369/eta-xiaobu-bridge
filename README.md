@@ -43,7 +43,11 @@
 
 ## 仓库内容与 APK 获取说明
 
-- 本仓库只存档**文档、部署脚本、 e2e 日志与校验和**；APK 二进制与设置页截图未随仓库入库（GitHub 连接器仅支持 UTF-8 文本提交，无 Release 资产上传通道）。
+- 仓库存档：**文档、部署脚本、e2e 日志、校验和，以及部分 Kotlin / 配置 / 资源源码**（`app/`、`gradle/` 目录）。
+- 源码完整性说明（已验证）：
+  - 已入库 Kotlin：`AccessibilityGuard.kt`、`BridgeAccessibilityService.kt`、`EtaAgentClient.kt`、`FillSendReceiver.kt`、`MainActivity.kt`、`OverlayService.kt`、`SettingsProvider.kt`；并已入库 Manifest、资源布局、Xposed 模块元数据与 Gradle 构建配置。
+  - **未入库**：`BridgeModule.kt`（核心 Hook 模块，约 112KB，超出当前 GitHub 连接器单文件文本上限，无法经该通道整体提交）；3 个 `.bak-preTTS*` 旧备份、`archive/` 未验证草稿、`gradle-wrapper.jar`、两个 APK 均为二进制或废弃副本，未入库。
+  - 因此仓库内源码为**部分归档，不能独立编译**；如需完整可编译工程，请用本地 `git push`（带凭据），或在 GitHub 网页手动上传完整源码压缩包。
 - APK：`小布桥接插件-v0.3.3.apk`，12,198,033 字节。
   - 下载链接：https://aka.doubaocdn.com/s/LpHHlQUQJF
   - SHA-256：`c570a41f66984e80d26b94e32ada21a58bd7790c4de90c4464c0aa8e098bbb63`
